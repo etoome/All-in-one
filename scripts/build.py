@@ -40,7 +40,7 @@ FAT_HIDDEN = 0x02
 FAT_DIRECTORY = 0x10
 
 DEFAULT_UPDATE_URL = "https://github.com/etoome/All-in-one/releases/latest"
-# Zip comments; release.py only publishes zips marked as GitHub builds, so a custom --update-url never reaches GitHub.
+# Zip comments; release_github.py only publishes zips marked as GitHub builds, so a custom --update-url never reaches GitHub.
 GITHUB_BUILD_MARK = b"update-url=github"
 CUSTOM_BUILD_MARK = b"update-url=custom"
 

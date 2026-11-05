@@ -144,10 +144,10 @@ Start on `main` with a clean working tree. Close PowerPoint before the build ste
 5. **Publish:** create a draft GitHub Release with the notes from `CHANGELOG.md` and upload the zip. Press Enter to publish it, or Ctrl+C to keep it as a draft.
 
    ```powershell
-   uv run scripts/release.py
+   uv run scripts/release_github.py
    ```
 
-6. **Internal build (optional):** build the same version with a different **Update** page (see [Update notification](#update-notification)). Share the resulting zip yourself. `release.py` refuses it, because the build marks zips made with `--update-url` as not for GitHub. The build clears `dist/`, so run it after step 5.
+6. **Internal build (optional):** build the same version with a different **Update** page (see [Update notification](#update-notification)). Share the resulting zip yourself. `release_github.py` refuses it, because the build marks zips made with `--update-url` as not for GitHub. The build clears `dist/`, so run it after step 5.
 
    ```powershell
    uv run scripts/build.py --update-url <download page>
