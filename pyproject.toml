@@ -21,7 +21,8 @@ system-certs = true
 
 [tool.commitizen]
 name = "cz_conventional_commits"
-version_provider = "pep621"
+version_provider = "uv"
+version_files = ["README.md:All-in-one-v"]
 tag_format = "v$version"
 bump_message = "chore(release): v$new_version"
 annotated_tag = true
@@ -30,8 +31,6 @@ changelog_file = "CHANGELOG.md"
 template = "scripts/templates/changelog.md.j2"
 change_type_map = { feat = "Features", fix = "Bug Fixes", perf = "Performance", refactor = "Refactoring" }
 change_type_order = ["Features", "Bug Fixes", "Performance", "Refactoring"]
-# Runs after pyproject.toml gets the new version; the release commit uses `git commit -a`, so the refreshed uv.lock is included.
-pre_bump_hooks = ["uv lock"]
 
 [tool.commitizen.extras]
 repo_url = "https://github.com/etoome/All-in-one"
