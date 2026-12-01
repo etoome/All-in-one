@@ -9,6 +9,7 @@ Public Enum SelectionRule
     SelectionMultiple       ' 2+ shapes
     SelectionTable          ' exactly 1 shape, a table
     SelectionShapeGrid      ' 2+ top-level shapes, none a table or group
+    SelectionDistributable  ' 3+ shapes
 End Enum
 
 ' Returns the shapes a command should act on, or Nothing when the rule is not met.
@@ -51,6 +52,8 @@ Private Function RuleAccepts(ByVal rule As SelectionRule, picked As ShapeRange, 
                 If picked(i).HasTable = msoTrue Or picked(i).Type = msoGroup Then Exit Function
             Next i
             RuleAccepts = True
+        Case SelectionDistributable
+            RuleAccepts = (picked.Count >= 3)
     End Select
 End Function
 
@@ -95,6 +98,10 @@ End Sub
 
 Sub EnableWhenMultipleShapesSelected(control As IRibbonControl, ByRef returnedVal)
     returnedVal = Not SelectedShapes(SelectionMultiple) Is Nothing
+End Sub
+
+Sub EnableWhenDistributable(control As IRibbonControl, ByRef returnedVal)
+    returnedVal = Not SelectedShapes(SelectionDistributable) Is Nothing
 End Sub
 
 Sub EnableWhenTableSelected(control As IRibbonControl, ByRef returnedVal)

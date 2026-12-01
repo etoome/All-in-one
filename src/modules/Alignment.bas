@@ -1,65 +1,59 @@
 Attribute VB_Name = "Alignment"
 Option Explicit
 
-' Ribbon onAction callback: align the tops of all selected shapes to the first-selected shape.
-Sub AlignObjectsTop(control As IRibbonControl)
-    AlignToFirstShape False, AnchorStart
+' Ribbon onAction callback: PowerPoint's own align, relative to the selection; control.Tag names the direction.
+Sub AlignToSelection(control As IRibbonControl)
+    Dim picked As ShapeRange
+    Dim command As MsoAlignCmd
+
+    Set picked = SelectedShapes(SelectionMultiple)
+    If picked Is Nothing Then Exit Sub
+    Select Case control.Tag
+        Case "left": command = msoAlignLefts
+        Case "center": command = msoAlignCenters
+        Case "right": command = msoAlignRights
+        Case "top": command = msoAlignTops
+        Case "middle": command = msoAlignMiddles
+        Case "bottom": command = msoAlignBottoms
+        Case Else: Exit Sub
+    End Select
+
+    picked.Align command, msoFalse
 End Sub
 
-' Ribbon onAction callback: align the vertical centers to the first-selected shape.
-Sub AlignObjectsMiddle(control As IRibbonControl)
-    AlignToFirstShape False, AnchorCenter
-End Sub
-
-' Ribbon onAction callback: align the bottoms to the first-selected shape.
-Sub AlignObjectsBottom(control As IRibbonControl)
-    AlignToFirstShape False, AnchorEnd
-End Sub
-
-' Ribbon onAction callback: align the left edges to the first-selected shape.
-Sub AlignObjectsLeft(control As IRibbonControl)
-    AlignToFirstShape True, AnchorStart
-End Sub
-
-' Ribbon onAction callback: align the horizontal centers to the first-selected shape.
-Sub AlignObjectsCenter(control As IRibbonControl)
-    AlignToFirstShape True, AnchorCenter
-End Sub
-
-' Ribbon onAction callback: align the right edges to the first-selected shape.
-Sub AlignObjectsRight(control As IRibbonControl)
-    AlignToFirstShape True, AnchorEnd
-End Sub
-
-' Moves every selected shape except the first onto the first one's edge or center; a lone shape aligns to the slide.
-Private Sub AlignToFirstShape(ByVal horizontal As Boolean, ByVal anchor As AlignAnchor)
-    Dim shapes As ShapeRange
-    Dim refLeft As Single, refTop As Single, refWidth As Single, refHeight As Single
-    Dim firstIndex As Long
+' Ribbon onAction callback: align the selected shapes to their group, or the slide; control.Tag names the direction.
+Sub AlignToContainer(control As IRibbonControl)
+    Dim picked As ShapeRange
+    Dim movable As Collection
+    Dim horizontal As Boolean
+    Dim anchor As AlignAnchor
+    Dim starts() As Single, sizes() As Single
+    Dim refStart As Single, refSize As Single
     Dim i As Long
 
-    Set shapes = SelectedShapes(SelectionAny)
-    If shapes Is Nothing Then Exit Sub
+    If Not ParseDirection(control.Tag, horizontal, anchor) Then Exit Sub
+    Set picked = SelectedShapes(SelectionAny)
+    If picked Is Nothing Then Exit Sub
+    Set movable = MovableShapes(picked)
+    If movable.Count = 0 Then Exit Sub
 
-    If shapes.Count = 1 Then
-        refLeft = 0
-        refTop = 0
-        refWidth = ActivePresentation.PageSetup.SlideWidth
-        refHeight = ActivePresentation.PageSetup.SlideHeight
-        firstIndex = 1
-    Else
-        refLeft = shapes(1).Left
-        refTop = shapes(1).Top
-        refWidth = shapes(1).Width
-        refHeight = shapes(1).Height
-        firstIndex = 2
-    End If
+    ReadAxis movable, horizontal, starts, sizes
+    ContainerExtent movable(1), horizontal, refStart, refSize
 
-    For i = firstIndex To shapes.Count
-        If horizontal Then
-            shapes(i).Left = AlignedStart(anchor, refLeft, refWidth, shapes(i).Width)
-        Else
-            shapes(i).Top = AlignedStart(anchor, refTop, refHeight, shapes(i).Height)
-        End If
+    For i = 1 To movable.Count
+        MoveToStart movable(i), horizontal, AlignedStart(anchor, refStart, refSize, sizes(i))
     Next i
 End Sub
+
+Private Function ParseDirection(ByVal direction As String, ByRef horizontal As Boolean, ByRef anchor As AlignAnchor) As Boolean
+    ParseDirection = True
+    Select Case direction
+        Case "left": horizontal = True: anchor = AnchorStart
+        Case "center": horizontal = True: anchor = AnchorCenter
+        Case "right": horizontal = True: anchor = AnchorEnd
+        Case "top": horizontal = False: anchor = AnchorStart
+        Case "middle": horizontal = False: anchor = AnchorCenter
+        Case "bottom": horizontal = False: anchor = AnchorEnd
+        Case Else: ParseDirection = False
+    End Select
+End Function

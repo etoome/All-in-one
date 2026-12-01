@@ -24,24 +24,47 @@ Sub DecreaseVerticalSpacing(control As IRibbonControl)
     AdjustSpacing False, -1
 End Sub
 
-' Ribbon onAction callback: distribute the selected shapes evenly along the vertical axis.
-Sub DistributeVertically(control As IRibbonControl)
-    DistributeShapes msoDistributeVertically
+' Ribbon onAction callback: PowerPoint's own distribute, relative to the selection; control.Tag is "h" or "v".
+Sub DistributeBetweenEnds(control As IRibbonControl)
+    Dim picked As ShapeRange
+    Dim command As MsoDistributeCmd
+
+    Set picked = SelectedShapes(SelectionDistributable)
+    If picked Is Nothing Then Exit Sub
+    If control.Tag = "h" Then command = msoDistributeHorizontally Else command = msoDistributeVertically
+
+    picked.Distribute command, msoFalse
 End Sub
 
-' Ribbon onAction callback: distribute the selected shapes evenly along the horizontal axis.
-Sub DistributeHorizontally(control As IRibbonControl)
-    DistributeShapes msoDistributeHorizontally
+' Ribbon onAction callback: equal gaps across the group, or the slide, including both edges; control.Tag is "h" or "v".
+Sub DistributeSpaceAround(control As IRibbonControl)
+    DistributeAcrossContainer (control.Tag = "h"), True
 End Sub
 
-' The built-in Distribute is disabled for two shapes, so two are spread across the slide instead.
-Private Sub DistributeShapes(ByVal direction As MsoDistributeCmd)
-    Dim shapes As ShapeRange
+' Ribbon onAction callback: equal gaps with the outer shapes flush to the group or slide edges; control.Tag is "h" or "v".
+Sub DistributeNoSpaceAround(control As IRibbonControl)
+    DistributeAcrossContainer (control.Tag = "h"), False
+End Sub
 
-    Set shapes = SelectedShapes(SelectionMultiple)
-    If shapes Is Nothing Then Exit Sub
+Private Sub DistributeAcrossContainer(ByVal horizontal As Boolean, ByVal withEdgeGaps As Boolean)
+    Dim picked As ShapeRange
+    Dim movable As Collection
+    Dim starts() As Single, sizes() As Single, newStarts() As Single
+    Dim regionStart As Single, regionSize As Single
+    Dim i As Long
 
-    shapes.Distribute direction, IIf(shapes.Count = 2, msoTrue, msoFalse)
+    Set picked = SelectedShapes(SelectionAny)
+    If picked Is Nothing Then Exit Sub
+    Set movable = MovableShapes(picked)
+    If movable.Count = 0 Then Exit Sub
+
+    ReadAxis movable, horizontal, starts, sizes
+    ContainerExtent movable(1), horizontal, regionStart, regionSize
+    If Not SpreadAcrossRegion(starts, sizes, regionStart, regionSize, withEdgeGaps, newStarts) Then Exit Sub
+
+    For i = 1 To movable.Count
+        MoveToStart movable(i), horizontal, newStarts(i)
+    Next i
 End Sub
 
 ' Changes each adjacent gap by sign * SPACING_STEP while keeping the group centered.

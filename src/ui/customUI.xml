@@ -202,49 +202,112 @@
         <group id="alignment" label="Alignment"
           imageMso="ObjectsAlignLeftSmart">
           <box id="alignment.vertical" boxStyle="horizontal">
-            <button id="alignment.top" onAction="AlignObjectsTop"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignTopSmart" showLabel="false"
-              screentip="Align Top"
-              supertip="Align the top edges of the selected shapes to the first selected shape, or the shape to the top of the slide when only one is selected." />
-            <button id="alignment.bottom" onAction="AlignObjectsBottom"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignBottomSmart" showLabel="false"
-              screentip="Align Bottom"
-              supertip="Align the bottom edges of the selected shapes to the first selected shape, or the shape to the bottom of the slide when only one is selected." />
+            <splitButton id="alignment.top" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.top.button" tag="top"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignTopSmart" showLabel="false"
+                screentip="Align Top"
+                supertip="Align the top edges of the selected shapes to the topmost one. The arrow aligns to the slide or group instead." />
+              <menu id="alignment.top.menu">
+                <button id="alignment.top.container" tag="top"
+                  label="Align Top to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignTopToContainer" />
+              </menu>
+            </splitButton>
+            <splitButton id="alignment.bottom" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.bottom.button" tag="bottom"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignBottomSmart" showLabel="false"
+                screentip="Align Bottom"
+                supertip="Align the bottom edges of the selected shapes to the lowest one. The arrow aligns to the slide or group instead." />
+              <menu id="alignment.bottom.menu">
+                <button id="alignment.bottom.container" tag="bottom"
+                  label="Align Bottom to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignBottomToContainer" />
+              </menu>
+            </splitButton>
           </box>
           <box id="alignment.horizontal" boxStyle="horizontal">
-            <button id="alignment.left" onAction="AlignObjectsLeft"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignLeftSmart" showLabel="false"
-              screentip="Align Left"
-              supertip="Align the left edges of the selected shapes to the first selected shape, or the shape to the left of the slide when only one is selected." />
-            <button id="alignment.right" onAction="AlignObjectsRight"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignRightSmart" showLabel="false"
-              screentip="Align Right"
-              supertip="Align the right edges of the selected shapes to the first selected shape, or the shape to the right of the slide when only one is selected." />
+            <splitButton id="alignment.left" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.left.button" tag="left"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignLeftSmart" showLabel="false"
+                screentip="Align Left"
+                supertip="Align the left edges of the selected shapes to the leftmost one. The arrow aligns to the slide or group instead." />
+              <menu id="alignment.left.menu">
+                <button id="alignment.left.container" tag="left"
+                  label="Align Left to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignLeftToContainer" />
+              </menu>
+            </splitButton>
+            <splitButton id="alignment.right" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.right.button" tag="right"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignRightSmart" showLabel="false"
+                screentip="Align Right"
+                supertip="Align the right edges of the selected shapes to the rightmost one. The arrow aligns to the slide or group instead." />
+              <menu id="alignment.right.menu">
+                <button id="alignment.right.container" tag="right"
+                  label="Align Right to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignRightToContainer" />
+              </menu>
+            </splitButton>
           </box>
           <box id="alignment.middleCenter" boxStyle="horizontal">
-            <button id="alignment.middle" onAction="AlignObjectsMiddle"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignMiddleVerticalSmart" showLabel="false"
-              screentip="Align Middle"
-              supertip="Center the selected shapes vertically on the first selected shape, or the shape vertically on the slide when only one is selected." />
-            <button id="alignment.center" onAction="AlignObjectsCenter"
-              getEnabled="EnableWhenShapeSelected"
-              imageMso="ObjectsAlignCenterHorizontalSmart" showLabel="false"
-              screentip="Align Center"
-              supertip="Center the selected shapes horizontally on the first selected shape, or the shape horizontally on the slide when only one is selected." />
+            <splitButton id="alignment.middle" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.middle.button" tag="middle"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignMiddleVerticalSmart" showLabel="false"
+                screentip="Align Middle"
+                supertip="Center the selected shapes vertically on the middle of the box around them. The arrow centers on the slide or group instead." />
+              <menu id="alignment.middle.menu">
+                <button id="alignment.middle.container" tag="middle"
+                  label="Align Middle to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignMiddleToContainer" />
+              </menu>
+            </splitButton>
+            <splitButton id="alignment.center" getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.center.button" tag="center"
+                onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
+                imageMso="ObjectsAlignCenterHorizontalSmart" showLabel="false"
+                screentip="Align Center"
+                supertip="Center the selected shapes horizontally on the middle of the box around them. The arrow centers on the slide or group instead." />
+              <menu id="alignment.center.menu">
+                <button id="alignment.center.container" tag="center"
+                  label="Align Center to Slide/Group" onAction="AlignToContainer"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="alignCenterToContainer" />
+              </menu>
+            </splitButton>
           </box>
           <separator id="alignment.separator1" />
           <box id="alignment.verticalSpacing" boxStyle="vertical">
-            <button id="alignment.distributeVertically"
-              onAction="DistributeVertically"
-              getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="AlignDistributeVertically" showLabel="false"
-              screentip="Distribute Vertically"
-              supertip="Space the selected shapes evenly from top to bottom, or across the slide when only two are selected." />
+            <splitButton id="alignment.distributeVertically"
+              getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.distributeVertically.button" tag="v"
+                onAction="DistributeBetweenEnds"
+                getEnabled="EnableWhenDistributable"
+                imageMso="AlignDistributeVertically" showLabel="false"
+                screentip="Distribute Vertically"
+                supertip="Space three or more shapes evenly from top to bottom using PowerPoint's own distribute, keeping the outer ones in place. The arrow spaces them across the slide or group instead." />
+              <menu id="alignment.distributeVertically.menu">
+                <button id="alignment.distributeVertically.spaceAround" tag="v"
+                  label="Distribute to Slide/Group, Space Around"
+                  onAction="DistributeSpaceAround"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="distributeVerticalSpaceAround" />
+                <button id="alignment.distributeVertically.noSpaceAround" tag="v"
+                  label="Distribute to Slide/Group, No Space Around"
+                  onAction="DistributeNoSpaceAround"
+                  getEnabled="EnableWhenMultipleShapesSelected"
+                  image="distributeVerticalNoSpaceAround" />
+              </menu>
+            </splitButton>
             <button id="alignment.increaseVerticalSpacing"
               onAction="IncreaseVerticalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
@@ -260,12 +323,27 @@
           </box>
           <separator id="alignment.separator2" />
           <box id="alignment.horizontalSpacing" boxStyle="vertical">
-            <button id="alignment.distributeHorizontally"
-              onAction="DistributeHorizontally"
-              getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="AlignDistributeHorizontally" showLabel="false"
-              screentip="Distribute Horizontally"
-              supertip="Space the selected shapes evenly from left to right, or across the slide when only two are selected." />
+            <splitButton id="alignment.distributeHorizontally"
+              getEnabled="EnableWhenShapeSelected">
+              <button id="alignment.distributeHorizontally.button" tag="h"
+                onAction="DistributeBetweenEnds"
+                getEnabled="EnableWhenDistributable"
+                imageMso="AlignDistributeHorizontally" showLabel="false"
+                screentip="Distribute Horizontally"
+                supertip="Space three or more shapes evenly from left to right using PowerPoint's own distribute, keeping the outer ones in place. The arrow spaces them across the slide or group instead." />
+              <menu id="alignment.distributeHorizontally.menu">
+                <button id="alignment.distributeHorizontally.spaceAround" tag="h"
+                  label="Distribute to Slide/Group, Space Around"
+                  onAction="DistributeSpaceAround"
+                  getEnabled="EnableWhenShapeSelected"
+                  image="distributeHorizontalSpaceAround" />
+                <button id="alignment.distributeHorizontally.noSpaceAround" tag="h"
+                  label="Distribute to Slide/Group, No Space Around"
+                  onAction="DistributeNoSpaceAround"
+                  getEnabled="EnableWhenMultipleShapesSelected"
+                  image="distributeHorizontalNoSpaceAround" />
+              </menu>
+            </splitButton>
             <button id="alignment.increaseHorizontalSpacing"
               onAction="IncreaseHorizontalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
