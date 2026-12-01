@@ -1,3 +1,14 @@
+## v1.3.0 (2026-12-01)
+
+### Features
+
+- Vba error handling ([`fbece17`](https://github.com/etoome/All-in-one/commit/fbece1704bd208da7f30154b75b3aa0dca991fc5))
+- Additional options for align and distribute ([`b96975b`](https://github.com/etoome/All-in-one/commit/b96975b43922341e87a944caeb93acc3a21f87e8))
+
+### Refactoring
+
+- Rn release.py into release_github.py ([`0de4ab1`](https://github.com/etoome/All-in-one/commit/0de4ab1dc3c17022884a817c9f48ab204b5bf4c9))
+
 ## v1.2.3 (2026-11-05)
 
 ### Bug Fixes
