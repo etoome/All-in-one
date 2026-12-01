@@ -129,7 +129,7 @@ else {
         $actions += "Install the add-in for your user account ($installDir)"
     }
     $actions += "Set PowerPoint to load it automatically when it starts"
-    $actions += "Note: updates are not installed automatically. New versions are published on @@UPDATE_HOST@@"
+    $actions += "Note: updates are not installed automatically. New versions are published at @@UPDATE_URL@@"
     if (-not (Confirm-Actions $actions)) { return }
 
     $installPath = Join-Path $installDir $ppamFile.Name

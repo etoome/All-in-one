@@ -234,15 +234,21 @@ def build_macro_presentation(module_files: list[Path], version: str, update_url:
             # macro-enabled and convert the package to add-in form when repackaging.
             status(f"Saving macro-enabled presentation to {pptm_file}...")
             pres.SaveAs(str(pptm_file), PP_SAVE_AS_MACRO_ENABLED)
+            pres.Saved = True
             pres.Close()
             pres = None
     finally:
         if pres is not None:
             try:
+                pres.Saved = True
                 pres.Close()
             except Exception:
                 pass
-        ppt.Quit()
+        try:
+            ppt.Quit()
+        except Exception:
+            if pres is None:
+                raise
         del pres, ppt
         gc.collect()
 
@@ -330,9 +336,9 @@ def verify_package(ppam_file: Path) -> None:
             fail(f"Ribbon part '{CUSTOM_UI_PART}' missing from package.")
 
 
-def render_installer_file(name: str, version: str, update_host: str) -> str:
+def render_installer_file(name: str, version: str, update_url: str) -> str:
     text = (INSTALLER_DIR / name).read_text(encoding="utf-8")
-    return text.replace("@@VERSION@@", version).replace("@@UPDATE_HOST@@", update_host)
+    return text.replace("@@VERSION@@", version).replace("@@UPDATE_URL@@", update_url)
 
 
 def write_release_zip(ppam_file: Path, version: str, update_url: str, mark: bytes) -> Path:
@@ -341,14 +347,13 @@ def write_release_zip(ppam_file: Path, version: str, update_url: str, mark: byte
     folder = zipfile.ZipInfo(f"{ZIP_SUBFOLDER}/", date_time=time.localtime()[:6])
     folder.create_system = 0  # FAT attributes are what Explorer and 7-Zip read the hidden flag from
     folder.external_attr = FAT_HIDDEN | FAT_DIRECTORY
-    update_host = urllib.parse.urlparse(update_url).hostname
-    install_cmd = render_installer_file("Install.cmd", version, update_host).replace("\r\n", "\n").replace("\n", "\r\n")
-    readme = render_installer_file("README.txt", version, update_host).replace("\r\n", "\n").replace("\n", "\r\n")
+    install_cmd = render_installer_file("Install.cmd", version, update_url).replace("\r\n", "\n").replace("\n", "\r\n")
+    readme = render_installer_file("README.txt", version, update_url).replace("\r\n", "\n").replace("\n", "\r\n")
     with zipfile.ZipFile(zip_file, "w", zipfile.ZIP_DEFLATED) as package:
         package.comment = mark
         package.writestr(folder, b"")
         package.write(ppam_file, f"{ZIP_SUBFOLDER}/{ppam_file.name}")
-        package.writestr(f"{ZIP_SUBFOLDER}/Install.ps1", render_installer_file("Install.ps1", version, update_host))
+        package.writestr(f"{ZIP_SUBFOLDER}/Install.ps1", render_installer_file("Install.ps1", version, update_url))
         package.writestr("Install.cmd", install_cmd.encode("ascii"))
         package.writestr("README.txt", readme.encode("ascii"))
     return zip_file
