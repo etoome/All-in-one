@@ -29,11 +29,15 @@ Sub DistributeBetweenEnds(control As IRibbonControl)
     Dim picked As ShapeRange
     Dim command As MsoDistributeCmd
 
+    On Error GoTo Fail
     Set picked = SelectedShapes(SelectionDistributable)
     If picked Is Nothing Then Exit Sub
     If control.Tag = "h" Then command = msoDistributeHorizontally Else command = msoDistributeVertically
 
     picked.Distribute command, msoFalse
+    Exit Sub
+Fail:
+    ReportError "distribute the shapes", Err.Number, Err.Description
 End Sub
 
 ' Ribbon onAction callback: equal gaps across the group, or the slide, including both edges; control.Tag is "h" or "v".
@@ -53,6 +57,7 @@ Private Sub DistributeAcrossContainer(ByVal horizontal As Boolean, ByVal withEdg
     Dim regionStart As Single, regionSize As Single
     Dim i As Long
 
+    On Error GoTo Fail
     Set picked = SelectedShapes(SelectionAny)
     If picked Is Nothing Then Exit Sub
     Set movable = MovableShapes(picked)
@@ -65,6 +70,9 @@ Private Sub DistributeAcrossContainer(ByVal horizontal As Boolean, ByVal withEdg
     For i = 1 To movable.Count
         MoveToStart movable(i), horizontal, newStarts(i)
     Next i
+    Exit Sub
+Fail:
+    ReportError "distribute the shapes", Err.Number, Err.Description
 End Sub
 
 ' Changes each adjacent gap by sign * SPACING_STEP while keeping the group centered.
@@ -74,6 +82,7 @@ Private Sub AdjustSpacing(ByVal horizontal As Boolean, ByVal sign As Integer)
     Dim spread() As Single
     Dim i As Long
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionMultiple)
     If shapes Is Nothing Then Exit Sub
 
@@ -95,4 +104,7 @@ Private Sub AdjustSpacing(ByVal horizontal As Boolean, ByVal sign As Integer)
             shapes(i).Top = spread(i) - shapes(i).Height / 2
         End If
     Next i
+    Exit Sub
+Fail:
+    ReportError "change the spacing", Err.Number, Err.Description
 End Sub

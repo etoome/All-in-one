@@ -7,6 +7,7 @@ Sub SwitchObjectPosition(control As IRibbonControl)
     Dim swapLeft As Single
     Dim swapTop As Single
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionPair)
     If shapes Is Nothing Then Exit Sub
 
@@ -18,4 +19,7 @@ Sub SwitchObjectPosition(control As IRibbonControl)
 
     shapes(2).Left = swapLeft
     shapes(2).Top = swapTop
+    Exit Sub
+Fail:
+    ReportError "switch the shape positions", Err.Number, Err.Description
 End Sub

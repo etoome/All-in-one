@@ -39,11 +39,15 @@ End Sub
 
 Sub RemindMeLater(control As IRibbonControl)
     If Not gUpdateAvailable Then Exit Sub
+    On Error GoTo Fail
     gSnoozedVersion = gLatestVersion
     gSnoozedUntil = DateAdd("d", SNOOZE_DAYS, Now)
     SaveSetting SETTINGS_APP, SETTINGS_SECTION, "SnoozedVersion", gSnoozedVersion
     SaveSetting SETTINGS_APP, SETTINGS_SECTION, "SnoozedUntil", Format$(gSnoozedUntil, "yyyymmddhhnnss")
     RefreshRibbon
+    Exit Sub
+Fail:
+    ReportError "snooze the update reminder", Err.Number, Err.Description
 End Sub
 
 ' ---- Check ----
@@ -157,13 +161,6 @@ End Function
 ' ---- Helpers ----
 
 ' Only https links built from constants are ever opened.
-Private Sub OpenUrl(ByVal url As String)
-    If Left$(url, 8) <> "https://" Then Exit Sub
-    On Error Resume Next
-    ActivePresentation.FollowHyperlink url
-    If Err.Number <> 0 Then MsgBox "Open this address in your browser:" & vbCrLf & url, vbInformation, MSG_TITLE
-End Sub
-
 Private Function IsValidVersion(ByVal ver As String) As Boolean
     Dim parts() As String
     Dim i As Long

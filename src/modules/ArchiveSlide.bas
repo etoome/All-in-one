@@ -6,6 +6,7 @@ Option Explicit
 ' Named ArchiveSelectedSlides (not ArchiveSlide) to avoid VBA's "Ambiguous name
 ' detected" compile error when a Sub shares its containing module's name.
 Sub ArchiveSelectedSlides(control As IRibbonControl)
+    On Error GoTo Fail
     If Not CanUseActiveWindow() Then Exit Sub
     If ActiveWindow.Selection.Type <> ppSelectionSlides Then Exit Sub
 
@@ -16,7 +17,7 @@ Sub ArchiveSelectedSlides(control As IRibbonControl)
     Dim savedSlide As Slide
     On Error Resume Next
     Set savedSlide = ActiveWindow.View.Slide
-    On Error GoTo 0
+    On Error GoTo Fail
 
     Dim selected As SlideRange
     Set selected = ActiveWindow.Selection.SlideRange
@@ -88,12 +89,16 @@ Sub ArchiveSelectedSlides(control As IRibbonControl)
     On Error Resume Next
     ActiveWindow.View.GotoSlide target.SlideIndex
     target.Select
-    On Error GoTo 0
+    On Error GoTo Fail
+    Exit Sub
+Fail:
+    ReportError "archive the slides", Err.Number, Err.Description
 End Sub
 
 ' Context-menu onAction: move the selected slide(s) out of the "archive" section,
 ' back into the main deck (just before the section), and unhide them.
 Sub RestoreSelectedSlides(control As IRibbonControl)
+    On Error GoTo Fail
     If Not CanUseActiveWindow() Then Exit Sub
     If ActiveWindow.Selection.Type <> ppSelectionSlides Then Exit Sub
 
@@ -103,7 +108,7 @@ Sub RestoreSelectedSlides(control As IRibbonControl)
     Dim savedSlide As Slide
     On Error Resume Next
     Set savedSlide = ActiveWindow.View.Slide
-    On Error GoTo 0
+    On Error GoTo Fail
 
     Dim selected As SlideRange
     Set selected = ActiveWindow.Selection.SlideRange
@@ -163,7 +168,10 @@ Sub RestoreSelectedSlides(control As IRibbonControl)
     On Error Resume Next
     ActiveWindow.View.GotoSlide target.SlideIndex
     target.Select
-    On Error GoTo 0
+    On Error GoTo Fail
+    Exit Sub
+Fail:
+    ReportError "restore the slides", Err.Number, Err.Description
 End Sub
 
 ' Ribbon getVisible callback: shows "Archive" unless the first selected slide is already archived.
@@ -177,6 +185,7 @@ Sub GetUnarchiveVisible(control As IRibbonControl, ByRef returnedVal)
 End Sub
 
 Private Function IsFirstSelectedSlideArchived() As Boolean
+    On Error GoTo Fail
     If Not CanUseActiveWindow() Then Exit Function
     If ActiveWindow.Selection.Type <> ppSelectionSlides Then Exit Function
     Dim sel As SlideRange
@@ -190,6 +199,9 @@ Private Function IsFirstSelectedSlideArchived() As Boolean
     If secIdx = 0 Then Exit Function
 
     IsFirstSelectedSlideArchived = (StrComp(pres.SectionProperties.Name(secIdx), "archive", vbTextCompare) = 0)
+    Exit Function
+Fail:
+    IsFirstSelectedSlideArchived = False
 End Function
 
 ' Returns the 1-based section index containing slideIdx, or 0 if none.

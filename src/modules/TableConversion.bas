@@ -22,6 +22,7 @@ Sub ConvertShapesToTable(control As IRibbonControl)
     Dim tableLeft As Double, tableTop As Double
     Dim tableWidth As Double, tableHeight As Double
     Dim msg As String
+    Dim errNum As Long
 
     Set shapes = SelectedShapes(SelectionShapeGrid)
     If shapes Is Nothing Then Exit Sub
@@ -117,9 +118,10 @@ Sub ConvertShapesToTable(control As IRibbonControl)
 
 Fail:
     msg = Err.Description
+    errNum = Err.Number
     On Error Resume Next
     If Not tableShape Is Nothing Then tableShape.Delete ' leave the original shapes untouched on failure
-    MsgBox "Could not convert the shapes to a table: " & msg, vbExclamation, MSG_TITLE
+    ReportError "convert the shapes to a table", errNum, msg
 End Sub
 
 ' Ribbon onAction callback: converts the selected table into one rectangle per cell (merged cells become one), and deletes the table.
@@ -135,6 +137,7 @@ Sub ConvertTableToShapes(control As IRibbonControl)
     Dim names() As Variant
     Dim r As Long, c As Long, i As Long
     Dim msg As String
+    Dim errNum As Long
 
     Set shapes = SelectedShapes(SelectionTable)
     If shapes Is Nothing Then Exit Sub
@@ -170,11 +173,12 @@ Sub ConvertTableToShapes(control As IRibbonControl)
 
 Fail:
     msg = Err.Description
+    errNum = Err.Number
     On Error Resume Next
     If Not created Is Nothing Then
         For i = 1 To created.Count: container.Shapes(created(i)).Delete: Next i ' leave the table untouched on failure
     End If
-    MsgBox "Could not convert the table to shapes: " & msg, vbExclamation, MSG_TITLE
+    ReportError "convert the table to shapes", errNum, msg
 End Sub
 
 Private Function CellKey(cellShape As Shape) As String

@@ -18,6 +18,7 @@ End Sub
 
 ' Fires on every selection change; re-evaluates ribbon getEnabled callbacks.
 Private Sub App_WindowSelectionChange(ByVal Sel As Selection)
+    On Error Resume Next
     PollUpdateCheck
     RefreshRibbon
     ' Counters PowerPoint auto-switching to the contextual Shape Format tab.
@@ -26,14 +27,17 @@ End Sub
 
 ' Re-select the All-in-one tab whenever a window is activated or a presentation opens.
 Private Sub App_WindowActivate(ByVal Pres As Presentation, ByVal Wn As DocumentWindow)
+    On Error Resume Next
     PollUpdateCheck
     ActivateAllInOneTab
 End Sub
 
 Private Sub App_AfterNewPresentation(ByVal Pres As Presentation)
+    On Error Resume Next
     ActivateAllInOneTab
 End Sub
 
 Private Sub App_AfterPresentationOpen(ByVal Pres As Presentation)
+    On Error Resume Next
     ActivateAllInOneTab
 End Sub

@@ -77,6 +77,7 @@ Private gHasCopied As Boolean
 Sub CopyShapeFormatting(control As IRibbonControl)
     Dim shapes As ShapeRange
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionSingle)
     If shapes Is Nothing Then Exit Sub
 
@@ -84,6 +85,9 @@ Sub CopyShapeFormatting(control As IRibbonControl)
     gHasCopied = True
 
     RefreshRibbon
+    Exit Sub
+Fail:
+    ReportError "copy the formatting", Err.Number, Err.Description
 End Sub
 
 ' Ribbon onAction callback: control.Tag picks the formatting item (or "all") to apply to every selected shape.
@@ -91,6 +95,7 @@ Sub ApplyShapeFormatting(control As IRibbonControl)
     Dim shapes As ShapeRange
     Dim i As Long
 
+    On Error GoTo Fail
     If Not gHasCopied Then Exit Sub
 
     Set shapes = SelectedShapes(SelectionAny)
@@ -98,6 +103,9 @@ Sub ApplyShapeFormatting(control As IRibbonControl)
     For i = 1 To shapes.Count
         ApplyFormattingItem shapes(i), control.Tag
     Next i
+    Exit Sub
+Fail:
+    ReportError "apply the formatting", Err.Number, Err.Description
 End Sub
 
 Sub EnableApplyFormatting(control As IRibbonControl, ByRef returnedVal)

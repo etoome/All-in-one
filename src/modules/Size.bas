@@ -7,6 +7,7 @@ Sub ObjectsSameHeight(control As IRibbonControl)
     Dim referenceHeight As Single
     Dim i As Long
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionMultiple)
     If shapes Is Nothing Then Exit Sub
     referenceHeight = shapes(1).Height
@@ -14,6 +15,9 @@ Sub ObjectsSameHeight(control As IRibbonControl)
     For i = 2 To shapes.Count
         shapes(i).Height = referenceHeight
     Next i
+    Exit Sub
+Fail:
+    ReportError "match the heights", Err.Number, Err.Description
 End Sub
 
 ' Ribbon onAction callback: resize all selected shapes to match the first-selected shape's width.
@@ -22,6 +26,7 @@ Sub ObjectsSameWidth(control As IRibbonControl)
     Dim referenceWidth As Single
     Dim i As Long
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionMultiple)
     If shapes Is Nothing Then Exit Sub
     referenceWidth = shapes(1).Width
@@ -29,6 +34,9 @@ Sub ObjectsSameWidth(control As IRibbonControl)
     For i = 2 To shapes.Count
         shapes(i).Width = referenceWidth
     Next i
+    Exit Sub
+Fail:
+    ReportError "match the widths", Err.Number, Err.Description
 End Sub
 
 ' Ribbon onAction callback: resize all selected shapes to match the first-selected shape's width and height.
@@ -39,6 +47,7 @@ Sub ObjectsSameSize(control As IRibbonControl)
     Dim wasLocked As MsoTriState
     Dim i As Long
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionMultiple)
     If shapes Is Nothing Then Exit Sub
     referenceWidth = shapes(1).Width
@@ -51,6 +60,9 @@ Sub ObjectsSameSize(control As IRibbonControl)
         shapes(i).Height = referenceHeight
         shapes(i).LockAspectRatio = wasLocked
     Next i
+    Exit Sub
+Fail:
+    ReportError "match the sizes", Err.Number, Err.Description
 End Sub
 
 ' Ribbon onAction callback: locks width-height proportion for all selected shapes.
@@ -67,6 +79,7 @@ Private Sub SetAspectRatioLock(locked As Boolean)
     Dim shapes As ShapeRange
     Dim i As Long
 
+    On Error GoTo Fail
     Set shapes = SelectedShapes(SelectionAny)
     If shapes Is Nothing Then Exit Sub
     For i = 1 To shapes.Count
@@ -74,6 +87,9 @@ Private Sub SetAspectRatioLock(locked As Boolean)
     Next i
 
     RefreshRibbon ' the locked/unlocked button pair swaps via getVisible, not selection change
+    Exit Sub
+Fail:
+    ReportError "change the aspect ratio lock", Err.Number, Err.Description
 End Sub
 
 ' Ribbon getVisible callback: shows the "locked" button when the first-selected shape is locked.
@@ -91,6 +107,10 @@ Private Function IsAspectRatioLocked() As Boolean
 
     Set shapes = SelectedShapes(SelectionAny)
     If shapes Is Nothing Then Exit Function
+    On Error GoTo Fail
     IsAspectRatioLocked = (shapes(1).LockAspectRatio = msoTrue)
+    Exit Function
+Fail:
+    IsAspectRatioLocked = False
 End Function
 

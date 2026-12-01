@@ -19,6 +19,7 @@ Function SelectedShapes(ByVal rule As SelectionRule) As ShapeRange
     Dim insideGroup As Boolean
 
     If Not CanUseActiveWindow() Then Exit Function
+    On Error GoTo Fail
     With ActiveWindow.Selection
         If .Type <> ppSelectionShapes Then Exit Function
         insideGroup = .HasChildShapeRange
@@ -30,6 +31,9 @@ Function SelectedShapes(ByVal rule As SelectionRule) As ShapeRange
     End With
 
     If RuleAccepts(rule, picked, insideGroup) Then Set SelectedShapes = picked
+    Exit Function
+Fail:
+    Set SelectedShapes = Nothing
 End Function
 
 Private Function RuleAccepts(ByVal rule As SelectionRule, picked As ShapeRange, ByVal insideGroup As Boolean) As Boolean
@@ -62,6 +66,8 @@ Function CanUseActiveWindow() As Boolean
     On Error GoTo Fail
     If Application.Windows.Count = 0 Then Exit Function
     If Application.SlideShowWindows.Count > 0 Then Exit Function
+    ' Windows can exist with none active (e.g. while switching/closing one of several decks).
+    If Application.ActiveWindow Is Nothing Then Exit Function
     CanUseActiveWindow = True
     Exit Function
 Fail:
@@ -122,5 +128,9 @@ Sub EnableWhenTextSelected(control As IRibbonControl, ByRef returnedVal)
         returnedVal = False
         Exit Sub
     End If
+    On Error GoTo Fail
     returnedVal = (ActiveWindow.Selection.Type = ppSelectionText) Or Not SelectedShapes(SelectionAny) Is Nothing
+    Exit Sub
+Fail:
+    returnedVal = False
 End Sub

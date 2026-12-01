@@ -30,10 +30,11 @@ Private Sub ApplyDefaultLanguage(langID As MsoLanguageID)
     Dim lay As CustomLayout
     Dim shp As Shape
 
+    On Error GoTo Fail
     If Application.Windows.Count = 0 Then Exit Sub
     On Error Resume Next
     Set pres = Application.ActivePresentation
-    On Error GoTo 0
+    On Error GoTo Fail
     If pres Is Nothing Then Exit Sub
 
     ' Default language for text typed later, not just existing/master/layout text.
@@ -55,6 +56,9 @@ Private Sub ApplyDefaultLanguage(langID As MsoLanguageID)
             Next shp
         Next lay
     Next dsn
+    Exit Sub
+Fail:
+    ReportError "set the language", Err.Number, Err.Description
 End Sub
 
 ' Sets langID on a shape's text, recursing into groups and table cells.
