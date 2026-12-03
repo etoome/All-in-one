@@ -445,19 +445,47 @@
               supertip="Apply the copied line spacing and paragraph spacing before and after to the text of the selected shapes." />
           </box>
         </group>
-        <group id="table" label="Table" imageMso="TableInsertGallery">
-          <box id="table.insert" boxStyle="vertical">
-            <gallery idMso="TableInsertGallery" showLabel="false" />
+        <group id="merge" label="Merge" imageMso="ShapesUnion">
+          <box id="merge.column.first" boxStyle="vertical">
+            <button id="merge.textAndShape" showLabel="false"
+              onAction="MergeTextAndShape" getEnabled="EnableMergeTextAndShape"
+              image="mergeTextShape"
+              screentip="Merge Text/Shape"
+              supertip="Merge selected text boxes, or move their text into one selected shape while preserving text formatting." />
             <button id="table.convert.shapesToTable"
               onAction="ConvertShapesToTable" getEnabled="EnableWhenShapeGridSelected"
               image="convertShapesToTable"
               screentip="Shapes to Table"
               supertip="Convert the selected shapes, arranged in a grid, into a table with the same text, font and fill colour. The original shapes are deleted." />
-            <button id="table.convert.tableToShapes"
-              onAction="ConvertTableToShapes" getEnabled="EnableWhenTableSelected"
-              image="convertTableToShapes"
-              screentip="Table to Shapes"
-              supertip="Convert the selected table into individual rectangles with the same text, font and fill colour. The table is deleted." />
+          </box>
+          <box id="merge.column.second" boxStyle="vertical">
+            <control idMso="ShapesUnion" showLabel="false"
+              screentip="Union"
+              supertip="Combine the selected shapes into one shape with a shared outer boundary." />
+            <control idMso="ShapesSubtract" showLabel="false"
+              screentip="Subtract"
+              supertip="Subtract the frontmost selected shape from the backmost selected shape." />
+            <control idMso="ShapeConvertToFreeform" showLabel="false"
+              screentip="Convert to Freeform"
+              supertip="Convert the selected shape into a freeform shape, allowing custom editing of its points." />
+          </box>
+          <box id="merge.column.third" boxStyle="vertical">
+            <control idMso="ShapesFragment" showLabel="false"
+              screentip="Fragment"
+              supertip="Split the selected shapes into separate pieces wherever they overlap." />
+            <control idMso="ShapesIntersect" showLabel="false"
+              screentip="Intersect"
+              supertip="Keep only the area shared by all selected shapes." />
+            <control idMso="ShapesCombine" showLabel="false"
+              screentip="Combine"
+              supertip="Combine the selected shapes into one shape, removing overlapping areas." />
+          </box>
+        </group>
+        <group id="table" label="Table" imageMso="TableInsertGallery">
+          <box id="table.insert" boxStyle="vertical">
+            <gallery idMso="TableInsertGallery" showLabel="false" />
+            <control idMso="MergeCells" showLabel="false" />
+            <control idMso="SplitCells" showLabel="false" />
           </box>
           <separator id="table.separator1" />
           <box id="table.rowsColumns" boxStyle="vertical">
@@ -473,11 +501,6 @@
               <control idMso="TableColumnsDistribute" showLabel="false" />
               <control idMso="TableRowsDistribute" showLabel="false" />
             </box>
-          </box>
-          <separator id="table.separator2" />
-          <box id="table.cells" boxStyle="vertical">
-            <control idMso="MergeCells" showLabel="false" />
-            <control idMso="SplitCells" showLabel="false" />
           </box>
           <separator id="table.separator3" />
           <box id="table.delete" boxStyle="vertical">
