@@ -68,7 +68,7 @@ Public Function MovableShapes(picked As ShapeRange) As Collection
     Next i
 End Function
 
-Private Function IsAttachedConnector(ByVal shp As Shape) As Boolean
+Public Function IsAttachedConnector(ByVal shp As Shape) As Boolean
     If shp.Connector = msoTrue Then
         IsAttachedConnector = (shp.ConnectorFormat.BeginConnected = msoTrue) Or (shp.ConnectorFormat.EndConnected = msoTrue)
     End If

@@ -1,25 +1,27 @@
 Attribute VB_Name = "Alignment"
 Option Explicit
 
-' Ribbon onAction callback: PowerPoint's own align, relative to the selection; control.Tag names the direction.
+' Ribbon onAction callback: align the other selected shapes to the first selected one; control.Tag names the direction.
 Sub AlignToSelection(control As IRibbonControl)
     Dim picked As ShapeRange
-    Dim command As MsoAlignCmd
+    Dim horizontal As Boolean
+    Dim anchor As AlignAnchor
+    Dim refStart As Single, refSize As Single
+    Dim start As Single, size As Single
+    Dim i As Long
 
     On Error GoTo Fail
+    If Not ParseDirection(control.Tag, horizontal, anchor) Then Exit Sub
     Set picked = SelectedShapes(SelectionMultiple)
     If picked Is Nothing Then Exit Sub
-    Select Case control.Tag
-        Case "left": command = msoAlignLefts
-        Case "center": command = msoAlignCenters
-        Case "right": command = msoAlignRights
-        Case "top": command = msoAlignTops
-        Case "middle": command = msoAlignMiddles
-        Case "bottom": command = msoAlignBottoms
-        Case Else: Exit Sub
-    End Select
 
-    picked.Align command, msoFalse
+    AxisExtent picked(1), horizontal, refStart, refSize
+    For i = 2 To picked.Count
+        If Not IsAttachedConnector(picked(i)) Then
+            AxisExtent picked(i), horizontal, start, size
+            MoveToStart picked(i), horizontal, AlignedStart(anchor, refStart, refSize, size)
+        End If
+    Next i
     Exit Sub
 Fail:
     ReportError "align the shapes", Err.Number, Err.Description

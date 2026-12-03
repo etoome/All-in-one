@@ -207,7 +207,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignTopSmart" showLabel="false"
                 screentip="Align Top"
-                supertip="Align the top edges of the selected shapes to the topmost one. The arrow aligns to the slide or group instead." />
+                supertip="Align the top edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.top.menu">
                 <button id="alignment.top.container" tag="top"
                   label="Align Top to Slide/Group" onAction="AlignToContainer"
@@ -220,7 +220,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignBottomSmart" showLabel="false"
                 screentip="Align Bottom"
-                supertip="Align the bottom edges of the selected shapes to the lowest one. The arrow aligns to the slide or group instead." />
+                supertip="Align the bottom edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.bottom.menu">
                 <button id="alignment.bottom.container" tag="bottom"
                   label="Align Bottom to Slide/Group" onAction="AlignToContainer"
@@ -235,7 +235,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignLeftSmart" showLabel="false"
                 screentip="Align Left"
-                supertip="Align the left edges of the selected shapes to the leftmost one. The arrow aligns to the slide or group instead." />
+                supertip="Align the left edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.left.menu">
                 <button id="alignment.left.container" tag="left"
                   label="Align Left to Slide/Group" onAction="AlignToContainer"
@@ -248,7 +248,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignRightSmart" showLabel="false"
                 screentip="Align Right"
-                supertip="Align the right edges of the selected shapes to the rightmost one. The arrow aligns to the slide or group instead." />
+                supertip="Align the right edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.right.menu">
                 <button id="alignment.right.container" tag="right"
                   label="Align Right to Slide/Group" onAction="AlignToContainer"
@@ -263,7 +263,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignMiddleVerticalSmart" showLabel="false"
                 screentip="Align Middle"
-                supertip="Center the selected shapes vertically on the middle of the box around them. The arrow centers on the slide or group instead." />
+                supertip="Center the selected shapes vertically on the first shape you selected. The arrow centers on the slide or group instead." />
               <menu id="alignment.middle.menu">
                 <button id="alignment.middle.container" tag="middle"
                   label="Align Middle to Slide/Group" onAction="AlignToContainer"
@@ -276,7 +276,7 @@
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
                 imageMso="ObjectsAlignCenterHorizontalSmart" showLabel="false"
                 screentip="Align Center"
-                supertip="Center the selected shapes horizontally on the middle of the box around them. The arrow centers on the slide or group instead." />
+                supertip="Center the selected shapes horizontally on the first shape you selected. The arrow centers on the slide or group instead." />
               <menu id="alignment.center.menu">
                 <button id="alignment.center.container" tag="center"
                   label="Align Center to Slide/Group" onAction="AlignToContainer"

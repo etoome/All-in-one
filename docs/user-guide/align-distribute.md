@@ -6,7 +6,7 @@ Every Align and Distribute button works on the picked shapes when you click it. 
 
 | Button | Click (needs) | Arrow |
 | --- | --- | --- |
-| **Align** (left, center, right, top, middle, bottom) | Lines shapes up with each other (2 or more shapes) | **To Slide/Group** (1 or more) |
+| **Align** (left, center, right, top, middle, bottom) | Lines the other shapes up with the first shape you picked, which stays put (2 or more shapes) | **To Slide/Group** (1 or more) |
 | **Distribute** (horizontal, vertical) | Makes every gap equal; the two outer shapes stay put (3 or more shapes) | **Space Around** (1 or more), **No Space Around** (2 or more) |
 
 The **container** is the group when you pick shapes inside a group, otherwise the slide.
@@ -15,15 +15,15 @@ The **container** is the group when you pick shapes inside a group, otherwise th
 
 ### Align
 
-Clicking uses PowerPoint's own Align, relative to the picked shapes. **To Slide/Group** lines the shapes up with the container edge or middle.
+Clicking lines the other picked shapes up with the first shape you picked, which stays put. Ctrl-click or Shift-click that shape first; when you drag a box to select, PowerPoint orders shapes by how they are stacked, not by when you picked them. **To Slide/Group** lines the shapes up with the container edge or middle.
 
 ```
-Align Left (click)
+Align Left (click), B picked first
 
-        [A]                   [A]
-  [B]                 -->     [B]
-     [C]                      [C]
-  ^ left edge of the selection
+        [A]                 [A]
+  [B]                 -->   [B]
+     [C]                    [C]
+  ^ left edge of B (B stays put)
 ```
 
 ```
@@ -90,8 +90,8 @@ No Space Around
 | Shapes too wide for the space | They overlap evenly, as if the gaps were negative. With **Space Around**, the outer shapes also stick out past the container edges. |
 | Shapes of different sizes | Gaps are measured edge to edge, not centre to centre. |
 | Shape larger than its container | **To Slide/Group** still lines it up; part of it sticks out past the other side. |
-| Rotated shapes | The arrow options line them up by their visible outline, not their unrotated box. Clicking uses whatever PowerPoint's own Align and Distribute do. |
-| Connectors attached to shapes | Left alone by the arrow options; they follow the shapes they are attached to. |
+| Rotated shapes | The arrow options and Align (click) line them up by their visible outline, not their unrotated box. Distribute (click) uses whatever PowerPoint's own Distribute does. |
+| Connectors attached to shapes | Left alone by Align and the arrow options; they follow the shapes they are attached to. |
 
 ---
 
@@ -99,7 +99,7 @@ No Space Around
 
 | You want to... | Use |
 | --- | --- |
-| Line shapes up with each other, in any order | Align (click) |
+| Line shapes up with one shape you pick first | Align (click) |
 | Put shapes against the slide or group edge | Align arrow, **To Slide/Group** |
 | Even out shapes without moving the outer ones | Distribute (click) |
 | Spread shapes across the slide or group with margins | Distribute arrow, **Space Around** |
