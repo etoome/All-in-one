@@ -1,3 +1,10 @@
+## v1.4.0 (2026-12-04)
+
+### Features
+
+- Align based on first selection ([`c6dd663`](https://github.com/etoome/All-in-one/commit/c6dd6637bfe59a60ab967f58523d8cc9a0410f16))
+- Merge ([`4f00d1e`](https://github.com/etoome/All-in-one/commit/4f00d1e000a196118bbccc4f5088859cacf8c6e8))
+
 ## v1.3.0 (2026-12-01)
 
 ### Features

@@ -10,7 +10,7 @@ All-in-one adds a tab at the start of your ribbon that gathers the commands you 
 
 You need Windows and the desktop version of PowerPoint.
 
-1. Download `All-in-one-v1.3.0.zip` from the [latest release](https://github.com/etoome/All-in-one/releases/latest).
+1. Download `All-in-one-v1.4.0.zip` from the [latest release](https://github.com/etoome/All-in-one/releases/latest).
 2. Double-click the zip to open it in File Explorer, then double-click **Install.cmd** to install the add-in (Windows will extract it automatically).
 3. If Windows shows a security warning, choose **Run**. Restart PowerPoint when the installer finishes. The **All-in-one** tab appears at the start of the ribbon.
 
