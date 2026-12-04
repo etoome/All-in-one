@@ -205,7 +205,7 @@
             <splitButton id="alignment.top" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.top.button" tag="top"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignTopSmart" showLabel="false"
+                image="alignVerticalTop" showLabel="false"
                 screentip="Align Top"
                 supertip="Align the top edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.top.menu">
@@ -218,7 +218,7 @@
             <splitButton id="alignment.bottom" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.bottom.button" tag="bottom"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignBottomSmart" showLabel="false"
+                image="alignVerticalBottom" showLabel="false"
                 screentip="Align Bottom"
                 supertip="Align the bottom edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.bottom.menu">
@@ -233,7 +233,7 @@
             <splitButton id="alignment.left" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.left.button" tag="left"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignLeftSmart" showLabel="false"
+                image="alignHorizontalLeft" showLabel="false"
                 screentip="Align Left"
                 supertip="Align the left edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.left.menu">
@@ -246,7 +246,7 @@
             <splitButton id="alignment.right" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.right.button" tag="right"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignRightSmart" showLabel="false"
+                image="alignHorizontalRight" showLabel="false"
                 screentip="Align Right"
                 supertip="Align the right edges of the selected shapes to the first shape you selected. The arrow aligns to the slide or group instead." />
               <menu id="alignment.right.menu">
@@ -261,7 +261,7 @@
             <splitButton id="alignment.middle" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.middle.button" tag="middle"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignMiddleVerticalSmart" showLabel="false"
+                image="alignVerticalCenter" showLabel="false"
                 screentip="Align Middle"
                 supertip="Center the selected shapes vertically on the first shape you selected. The arrow centers on the slide or group instead." />
               <menu id="alignment.middle.menu">
@@ -274,7 +274,7 @@
             <splitButton id="alignment.center" getEnabled="EnableWhenShapeSelected">
               <button id="alignment.center.button" tag="center"
                 onAction="AlignToSelection" getEnabled="EnableWhenMultipleShapesSelected"
-                imageMso="ObjectsAlignCenterHorizontalSmart" showLabel="false"
+                image="alignHorizontalCenter" showLabel="false"
                 screentip="Align Center"
                 supertip="Center the selected shapes horizontally on the first shape you selected. The arrow centers on the slide or group instead." />
               <menu id="alignment.center.menu">
@@ -292,7 +292,7 @@
               <button id="alignment.distributeVertically.button" tag="v"
                 onAction="DistributeBetweenEnds"
                 getEnabled="EnableWhenDistributable"
-                imageMso="AlignDistributeVertically" showLabel="false"
+                image="distributeVertical" showLabel="false"
                 screentip="Distribute Vertically"
                 supertip="Space three or more shapes evenly from top to bottom using PowerPoint's own distribute, keeping the outer ones in place. The arrow spaces them across the slide or group instead." />
               <menu id="alignment.distributeVertically.menu">
@@ -311,13 +311,13 @@
             <button id="alignment.increaseVerticalSpacing"
               onAction="IncreaseVerticalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="VerticalSpacingIncrease" showLabel="false"
+              image="spacingVerticalIncrease" showLabel="false"
               screentip="Increase Vertical Spacing"
               supertip="Add more space between the selected shapes vertically, keeping the group centered." />
             <button id="alignment.decreaseVerticalSpacing"
               onAction="DecreaseVerticalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="VerticalSpacingDecrease" showLabel="false"
+              image="spacingVerticalDecrease" showLabel="false"
               screentip="Decrease Vertical Spacing"
               supertip="Reduce the space between the selected shapes vertically, keeping the group centered." />
           </box>
@@ -328,7 +328,7 @@
               <button id="alignment.distributeHorizontally.button" tag="h"
                 onAction="DistributeBetweenEnds"
                 getEnabled="EnableWhenDistributable"
-                imageMso="AlignDistributeHorizontally" showLabel="false"
+                image="distributeHorizontal" showLabel="false"
                 screentip="Distribute Horizontally"
                 supertip="Space three or more shapes evenly from left to right using PowerPoint's own distribute, keeping the outer ones in place. The arrow spaces them across the slide or group instead." />
               <menu id="alignment.distributeHorizontally.menu">
@@ -347,13 +347,13 @@
             <button id="alignment.increaseHorizontalSpacing"
               onAction="IncreaseHorizontalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="HorizontalSpacingIncrease" showLabel="false"
+              image="spacingHorizontalIncrease" showLabel="false"
               screentip="Increase Horizontal Spacing"
               supertip="Add more space between the selected shapes horizontally, keeping the group centered." />
             <button id="alignment.decreaseHorizontalSpacing"
               onAction="DecreaseHorizontalSpacing"
               getEnabled="EnableWhenMultipleShapesSelected"
-              imageMso="HorizontalSpacingDecrease" showLabel="false"
+              image="spacingHorizontalDecrease" showLabel="false"
               screentip="Decrease Horizontal Spacing"
               supertip="Reduce the space between the selected shapes horizontally, keeping the group centered." />
           </box>
