@@ -12,6 +12,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "commitizen",
+    "uiautomation>=2.0.29",
 ]
 
 [tool.uv]

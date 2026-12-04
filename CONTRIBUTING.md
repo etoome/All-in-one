@@ -102,6 +102,16 @@ To remove it:
 
 Re-run `uv run scripts/build.py` after changing anything under `src/` (it clears `dist/`, including `extracted`), then extract and install again, and restart PowerPoint if the add-in is already loaded.
 
+### Screenshots
+
+The images in `docs/screenshots/` are generated, not taken by hand:
+
+```powershell
+uv run scripts/screenshots.py
+```
+
+It builds a throwaway copy of the add-in and opens it in its own PowerPoint window. Same prerequisites as the build, plus an unlocked desktop: close PowerPoint and the installed add-in first, and leave the mouse alone while it runs. The **Update** group needs internet access, because it comes from the real GitHub feed. Your saved update check and **Remind me later** snooze are set aside while it runs and restored afterwards.
+
 ## Commits and releases
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). To write one interactively, run `uv run cz commit` (or `uv run cz c`) after `uv sync`.
